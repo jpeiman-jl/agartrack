@@ -34,6 +34,8 @@ export interface GrowthRecord {
 
 export interface Photo {
   id: string;
+  record_id: string;
+  tree_id?: string;
   storage_path: string;
   caption?: string | null;
   signed_url?: string;

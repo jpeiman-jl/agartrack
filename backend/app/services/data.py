@@ -47,14 +47,16 @@ def tree_with_details(
     tree: dict[str, Any], include_records: bool = True
 ) -> dict[str, Any]:
     sb = get_supabase()
-    plot = (
-        sb.table("plots")
-        .select("id,name,location_name,area_sqm,planting_date")
-        .eq("id", tree["plot_id"])
-        .maybe_single()
-        .execute()
-        .data
-    )
+    plot = tree.get("plot")
+    if "plot" not in tree:
+        plot = (
+            sb.table("plots")
+            .select("id,name,location_name,area_sqm,planting_date")
+            .eq("id", tree["plot_id"])
+            .maybe_single()
+            .execute()
+            .data
+        )
     planted_on = date.fromisoformat(str(tree["planting_date"])[:10])
     age_years = max(0, (date.today() - planted_on).days / 365.25)
     result = {**tree, "plot": plot, "age_years": age_years}

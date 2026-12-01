@@ -5,7 +5,7 @@ from uuid import UUID, uuid4
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 
 from app.core.security import AuthenticatedUser, get_current_user, require_admin
-from app.core.supabase import get_supabase
+from app.core.supabase import execute_with_retry, get_supabase
 from app.schemas.models import Page, TreeCreate, TreeUpdate
 from app.services.data import (
     investor_record_id,
@@ -15,6 +15,21 @@ from app.services.data import (
 from app.services.insights import build_suggestions
 
 router = APIRouter()
+
+
+def _tree_for_user(sb, tree_id: UUID, user: AuthenticatedUser, columns: str) -> dict:
+    query = sb.table("trees").select(columns)
+    if user.role == "investor":
+        query = (
+            sb.table("trees")
+            .select(f"{columns},investor:investors!inner(profile_id)")
+            .eq("investor.profile_id", user.id)
+        )
+    tree = query.eq("id", str(tree_id)).maybe_single().execute().data
+    if not tree:
+        raise HTTPException(status_code=404, detail="Tree not found")
+    tree.pop("investor", None)
+    return tree
 
 
 @router.get("", response_model=Page)
@@ -91,34 +106,92 @@ def create_tree(
 
 @router.get("/{tree_id}")
 def get_tree(
-    tree_id: UUID, user: AuthenticatedUser = Depends(get_current_user)
+    tree_id: UUID,
+    include_records: bool = True,
+    user: AuthenticatedUser = Depends(get_current_user),
 ) -> dict:
     sb = get_supabase()
-    result = (
-        sb.table("trees").select("*").eq("id", str(tree_id)).maybe_single().execute()
+    tree = _tree_for_user(
+        sb,
+        tree_id,
+        user,
+        "*,plot:plots(id,name,location_name,area_sqm,planting_date)",
     )
-    if not result.data:
-        raise HTTPException(status_code=404, detail="Tree not found")
-    tree = result.data
-    if user.role == "investor" and tree["investor_id"] != investor_record_id(user.id):
-        raise HTTPException(status_code=404, detail="Tree not found")
-    detailed = tree_with_details(tree)
-    settings = (
-        sb.table("settings")
-        .select("value")
-        .eq("key", "growth_benchmarks")
-        .maybe_single()
-        .execute()
-        .data
-    )
-    detailed["suggestions"] = build_suggestions(
-        tree,
-        detailed["growth_records"],
-        settings["value"] if settings else {},
-    )
+    detailed = tree_with_details(tree, include_records=include_records)
+    if include_records:
+        settings = (
+            sb.table("settings")
+            .select("value")
+            .eq("key", "growth_benchmarks")
+            .maybe_single()
+            .execute()
+            .data
+        )
+        detailed["suggestions"] = build_suggestions(
+            tree,
+            detailed["growth_records"],
+            settings["value"] if settings else {},
+        )
     if user.role != "admin":
         detailed["public_token"] = None
     return detailed
+
+
+@router.get("/{tree_id}/history")
+def get_tree_history(
+    tree_id: UUID, user: AuthenticatedUser = Depends(get_current_user)
+) -> list[dict]:
+    sb = get_supabase()
+    _tree_for_user(sb, tree_id, user, "id")
+
+    records = execute_with_retry(
+        lambda: (
+            sb.table("growth_records")
+            .select("*")
+            .eq("tree_id", str(tree_id))
+            .order("measured_at", desc=True)
+            .execute()
+            .data
+        ),
+        "tree growth history lookup",
+    )
+    return records or []
+
+
+@router.get("/{tree_id}/photos")
+def get_tree_photos(
+    tree_id: UUID, user: AuthenticatedUser = Depends(get_current_user)
+) -> list[dict]:
+    sb = get_supabase()
+    _tree_for_user(sb, tree_id, user, "id")
+
+    photos = execute_with_retry(
+        lambda: (
+            sb.table("growth_photos")
+            .select("*")
+            .eq("tree_id", str(tree_id))
+            .order("taken_at", desc=True)
+            .execute()
+            .data
+        ),
+        "tree photo history lookup",
+    )
+    if not photos:
+        return []
+
+    photo_paths = [f'{photo["storage_path"]}.thumb.webp' for photo in photos]
+    signed_photos = execute_with_retry(
+        lambda: sb.storage.from_("growth-photos").create_signed_urls(photo_paths, 3600),
+        "tree photo URL signing",
+    )
+    signed_by_path = {
+        item["path"]: item["signedURL"]
+        for item in signed_photos
+        if not item.get("error") and item.get("signedURL")
+    }
+    for photo in photos:
+        photo["signed_url"] = signed_by_path.get(f'{photo["storage_path"]}.thumb.webp')
+    return photos
 
 
 @router.patch("/{tree_id}")
