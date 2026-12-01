@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" fill="none">
+  <defs><linearGradient id="bg" x1="40" x2="1120" y1="70" y2="670" gradientUnits="userSpaceOnUse"><stop stop-color="#173323"/><stop offset="1" stop-color="#07100C"/></linearGradient><linearGradient id="tree" x1="590" x2="610" y1="250" y2="580" gradientUnits="userSpaceOnUse"><stop stop-color="#10B981"/><stop offset="1" stop-color="#80603B"/></linearGradient></defs>
+  <path fill="url(#bg)" d="M0 0h1200v700H0z"/>
+  <path d="M100 560h1000" stroke="#D7F1E1" stroke-opacity=".16"/>
+  <circle cx="600" cy="355" r="250" stroke="#D7F1E1" stroke-opacity=".08"/>
+  <circle cx="600" cy="355" r="190" stroke="#10B981" stroke-opacity=".16"/>
+  <path d="M600 560V245m0 184L478 340m122 44 131-105m-131 36L505 227m95 104 99-117" stroke="url(#tree)" stroke-linecap="round" stroke-width="20"/>
+  <path d="M478 340c-40-48-23-90 23-88 8 38 1 66-23 88Zm244-21c4-56 38-84 76-61-8 43-34 61-76 61ZM505 227c-29-48-8-83 33-78 3 35-8 59-33 78Zm194-13c17-44 53-52 72-20-19 31-40 39-72 20Z" fill="#19734A" stroke="#8AD9AD" stroke-opacity=".7" stroke-width="2"/>
+  <text x="72" y="88" fill="#A8CAB2" font-family="sans-serif" font-size="18" letter-spacing="5">GROWTH NOTES / 02</text>
+</svg>

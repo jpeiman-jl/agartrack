@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" fill="none">
+  <defs><linearGradient id="bg" x1="40" x2="1110" y1="45" y2="670" gradientUnits="userSpaceOnUse"><stop stop-color="#30251A"/><stop offset="1" stop-color="#07100C"/></linearGradient><radialGradient id="amber"><stop stop-color="#F5B942" stop-opacity=".8"/><stop offset="1" stop-color="#F5B942" stop-opacity="0"/></radialGradient></defs>
+  <path fill="url(#bg)" d="M0 0h1200v700H0z"/>
+  <circle cx="605" cy="350" r="270" stroke="#F5B942" stroke-opacity=".12"/>
+  <circle cx="605" cy="350" r="202" stroke="#10B981" stroke-opacity=".22"/>
+  <circle cx="605" cy="350" r="130" fill="url(#amber)"/>
+  <path d="M610 588V173" stroke="#9C7444" stroke-linecap="round" stroke-width="74"/>
+  <path d="M610 570V190" stroke="#513821" stroke-linecap="round" stroke-width="35"/>
+  <path d="m613 337 56-46-17 63 58 34-66 3-21 62-18-62-61-18 60-13 9-63Z" fill="#E5A93B"/>
+  <circle cx="612" cy="362" r="112" stroke="#F5B942" stroke-opacity=".6"/>
+  <circle cx="612" cy="362" r="150" stroke="#F5B942" stroke-opacity=".22" stroke-dasharray="3 12"/>
+  <text x="72" y="88" fill="#D9C08B" font-family="sans-serif" font-size="18" letter-spacing="5">TREE CARE / 03</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="120" x2="1050" y1="50" y2="680" gradientUnits="userSpaceOnUse"><stop stop-color="#173B29"/><stop offset="1" stop-color="#07100C"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#F5B942" stop-opacity=".7"/><stop offset="1" stop-color="#F5B942" stop-opacity="0"/></radialGradient>
+    <linearGradient id="resin" x1="560" x2="640" y1="190" y2="570" gradientUnits="userSpaceOnUse"><stop stop-color="#F5B942"/><stop offset=".5" stop-color="#6A401D"/><stop offset="1" stop-color="#10B981"/></linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1200v700H0z"/>
+  <circle cx="605" cy="370" r="290" stroke="#B6DEC1" stroke-opacity=".12"/>
+  <circle cx="605" cy="370" r="225" stroke="#10B981" stroke-opacity=".2"/>
+  <circle cx="605" cy="370" r="155" stroke="#F5B942" stroke-opacity=".2"/>
+  <circle cx="605" cy="370" r="140" fill="url(#glow)" opacity=".55"/>
+  <path d="M600 560V210m0 205L450 300m150 45 150-135M600 315 500 205m100 75 110-110" stroke="url(#resin)" stroke-linecap="round" stroke-width="24"/>
+  <path d="M515 467c32-45 38-75 38-128m92 86c-6-40-3-80 17-122m-76 199c-12-34-18-56-14-90" stroke="#F5B942" stroke-linecap="round" stroke-width="5"/>
+  <text x="72" y="88" fill="#A8CAB2" font-family="sans-serif" font-size="18" letter-spacing="5">FIELD GUIDE / 01</text>
+</svg>

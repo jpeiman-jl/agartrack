@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" fill="none">
+  <defs><linearGradient id="bg" x1="30" x2="1140" y1="35" y2="660" gradientUnits="userSpaceOnUse"><stop stop-color="#30271A"/><stop offset=".47" stop-color="#12291B"/><stop offset="1" stop-color="#07100C"/></linearGradient><radialGradient id="light"><stop stop-color="#F5B942" stop-opacity=".32"/><stop offset="1" stop-color="#F5B942" stop-opacity="0"/></radialGradient></defs>
+  <path fill="url(#bg)" d="M0 0h1200v700H0z"/>
+  <circle cx="600" cy="350" r="305" fill="url(#light)"/>
+  <path d="M600 150v400M400 350h400M460 210l280 280m0-280L460 490" stroke="#E4C37C" stroke-opacity=".35" stroke-width="2"/>
+  <circle cx="600" cy="350" r="215" stroke="#D7F1E1" stroke-opacity=".12"/>
+  <circle cx="600" cy="350" r="146" stroke="#F5B942" stroke-opacity=".35"/>
+  <circle cx="600" cy="350" r="78" fill="#0B170F" stroke="#10B981" stroke-opacity=".58" stroke-width="2"/>
+  <path d="M600 278c-33 33-33 111 0 144m0-144c33 33 33 111 0 144m-54-72h108m-97-45h86m-86 90h86" stroke="#D8C38F" stroke-opacity=".65" stroke-width="2"/>
+  <text x="72" y="88" fill="#D9C08B" font-family="sans-serif" font-size="18" letter-spacing="5">RISK &amp; CONTEXT / 06</text>
+</svg>

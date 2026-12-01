@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" fill="none">
+  <defs><linearGradient id="bg" x1="40" x2="1150" y1="55" y2="660" gradientUnits="userSpaceOnUse"><stop stop-color="#142C20"/><stop offset="1" stop-color="#07100C"/></linearGradient><linearGradient id="line" x1="250" x2="960" y1="470" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="#10B981"/><stop offset="1" stop-color="#F5B942"/></linearGradient></defs>
+  <path fill="url(#bg)" d="M0 0h1200v700H0z"/>
+  <path d="M170 170v390h850" stroke="#D7F1E1" stroke-opacity=".28" stroke-width="2"/>
+  <path d="M170 250h850M170 330h850M170 410h850M340 170v390m170-390v390m170-390v390m170-390v390" stroke="#D7F1E1" stroke-opacity=".08" stroke-dasharray="4 10"/>
+  <path d="m205 490 142-58 142 30 142-106 142 23 142-124 142-61" stroke="url(#line)" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="m205 490 142-58 142 30 142-106 142 23 142-124 142-61v336H205V490Z" fill="#10B981" fill-opacity=".08"/>
+  <g fill="#07100C" stroke="#82D7A0" stroke-width="5"><circle cx="205" cy="490" r="9"/><circle cx="347" cy="432" r="9"/><circle cx="489" cy="462" r="9"/><circle cx="631" cy="356" r="9"/><circle cx="773" cy="379" r="9"/><circle cx="915" cy="255" r="9"/><circle cx="1057" cy="194" r="9"/></g>
+  <text x="72" y="88" fill="#A8CAB2" font-family="sans-serif" font-size="18" letter-spacing="5">MEASUREMENTS / 05</text>
+</svg>

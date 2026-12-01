@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+**/.venv/
+**/node_modules/
+**/.next/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+**/*.py[cod]
+**/*.tsbuildinfo
+supabase/.temp/
+backend/scripts/sample_images/*.webp
+!backend/scripts/sample_images/demo-placeholder.webp

@@ -1,0 +1,48 @@
+services:
+  backend:
+    image: ${DOCKERHUB_USER}/agartrack-backend:${IMAGE_TAG:-1.0.0}
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      FRONTEND_URL: ${FRONTEND_URL}
+      BLOG_REVALIDATE_URL: ${BLOG_REVALIDATE_URL:-http://frontend:3000/api/revalidate}
+      BLOG_REVALIDATE_SECRET: ${BLOG_REVALIDATE_SECRET:-}
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks:
+      - agartrack
+
+  frontend:
+    image: ${DOCKERHUB_USER}/agartrack-frontend:${IMAGE_TAG:-1.0.0}
+    restart: unless-stopped
+    env_file:
+      - ./frontend/.env
+    environment:
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      BLOG_REVALIDATE_SECRET: ${BLOG_REVALIDATE_SECRET:-}
+      BACKEND_INTERNAL_URL: ${BACKEND_INTERNAL_URL:-http://backend:8000}
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+    networks:
+      - agartrack
+
+networks:
+  agartrack:
+    driver: bridge

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" fill="none">
+  <defs><linearGradient id="bg" x1="55" x2="1100" y1="40" y2="680" gradientUnits="userSpaceOnUse"><stop stop-color="#153523"/><stop offset="1" stop-color="#07100C"/></linearGradient><linearGradient id="screen" x1="496" x2="705" y1="170" y2="548" gradientUnits="userSpaceOnUse"><stop stop-color="#183B29"/><stop offset="1" stop-color="#0A1710"/></linearGradient></defs>
+  <path fill="url(#bg)" d="M0 0h1200v700H0z"/>
+  <circle cx="600" cy="352" r="278" stroke="#10B981" stroke-opacity=".12"/>
+  <circle cx="600" cy="352" r="220" stroke="#D7F1E1" stroke-opacity=".08"/>
+  <rect x="477" y="140" width="246" height="420" rx="31" fill="#06100B" stroke="#A3CBB0" stroke-opacity=".55" stroke-width="3"/>
+  <rect x="493" y="160" width="214" height="380" rx="18" fill="url(#screen)"/>
+  <rect x="522" y="204" width="156" height="156" rx="8" fill="#F5F5EF"/>
+  <path d="M535 217h40v40h-40zm91 0h40v40h-40zm-91 91h40v40h-40zm51-91h10v10h-10zm20 20h10v10h-10zm-10 20h10v10h-10zm20 10h10v10h-10zm-30 20h10v10h-10zm30 10h10v10h-10zm-10 20h10v10h-10zm20 10h10v10h-10zm-30 10h10v10h-10z" fill="#07100C"/>
+  <path d="M535 217h40v40h-40zm5 5v30h30v-30zm86-5h40v40h-40zm5 5v30h30v-30zm-96 86h40v40h-40zm5 5v30h30v-30z" fill="#07100C" fill-rule="evenodd"/>
+  <path d="M523 391h155m-155 45h125m-125 45h145" stroke="#5C8068" stroke-linecap="round" stroke-width="5"/>
+  <text x="72" y="88" fill="#A8CAB2" font-family="sans-serif" font-size="18" letter-spacing="5">TRANSPARENCY / 04</text>
+</svg>
